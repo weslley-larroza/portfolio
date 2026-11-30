@@ -2,6 +2,10 @@
 Options -Indexes
 DirectoryIndex index.html
 
+# Bloqueia arquivos do repositório que não fazem parte do site
+RedirectMatch 404 ^/\.(git|github)(/|$)
+RedirectMatch 404 ^/(README\.md|LICENSE|cv/README\.md)$
+
 # Força HTTPS (ative o SSL grátis no hPanel antes)
 RewriteEngine On
 RewriteCond %{HTTPS} off

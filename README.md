@@ -1,7 +1,7 @@
 # portfolio
 
 Site de apresentação pessoal de **Weslley Larroza**: Desenvolvedor Full Stack & Automação.
-Página estática (HTML/CSS puro, sem build), publicada em https://weslleylarroza.com.br (Hostinger).
+Página estática (HTML/CSS puro, sem build), publicada em https://weslleylarroza.com (Hostinger).
 
 ## Estrutura
 
@@ -31,7 +31,7 @@ python -m http.server 8000
 3. **Conta FTP:** hPanel > Arquivos > Contas FTP. Anote host, usuário e senha.
 4. **Secrets no GitHub:** Settings > Secrets and variables > Actions > New repository secret:
    - `FTP_SERVER` · `FTP_USERNAME` · `FTP_PASSWORD`
-   - `FTP_DIR` (opcional) se o site não for a raiz do domínio, ex.: `./domains/weslleylarroza.com.br/public_html/`
+   - `FTP_DIR` (opcional) se o site não for a raiz do domínio, ex.: `./domains/weslleylarroza.com/public_html/`
 5. Faça push na `main` (ou rode o workflow em Actions > Deploy na Hostinger > Run workflow).
 
 > Se o plano for **VPS**, o mesmo workflow funciona com um servidor FTP (vsftpd) instalado,
