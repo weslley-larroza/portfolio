@@ -51,3 +51,18 @@ O GitHub Pages foi desativado: desligue em Settings > Pages para não ficar com 
 2. No `index.html`, duplique uma linha `<li data-area="...">` da lista `cert-list` e ajuste nome, horas, data e link.
    Áreas: `ia`, `dev`, `dados`, `infra`.
 3. Atualize o total de certificados e horas no texto da seção.
+
+## Licença
+
+O **código** deste site (HTML, CSS, JavaScript e o workflow de deploy) está sob a licença MIT. Veja [`LICENSE`](LICENSE).
+
+O **conteúdo pessoal** não está coberto pela licença MIT e continua sendo de Weslley Larroza, com todos os direitos reservados:
+
+- textos sobre trajetória, projetos e serviços;
+- o currículo em `cv/`;
+- os certificados em `certificados/`;
+- as imagens em `assets/img/` (prints dos projetos, `og.png` e ícones).
+
+Você pode usar o código como base para o seu próprio site, desde que troque esse conteúdo pelo seu.
+
+As fontes em `assets/fonts/` (Bricolage Grotesque e Instrument Sans) seguem a própria licença, a SIL Open Font License, incluída na mesma pasta.
