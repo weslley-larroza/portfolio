@@ -13,6 +13,7 @@ Página estática (HTML/CSS puro, sem build), publicada em https://weslleylarroz
 | `assets/img/` | Prints dos projetos e `og.png` (prévia de link 1200×630) |
 | `assets/fonts/` | Fontes hospedadas no próprio site (Bricolage Grotesque e Instrument Sans, licença OFL) |
 | `robots.txt`, `sitemap.xml` | Indexação no Google |
+| `.github/workflows/deploy-hostinger.yml` | Deploy automático por FTP a cada push na `main` |
 | `.htaccess` | Força HTTPS, bloqueia listagem de pastas, cache |
 
 ## Ver localmente
@@ -24,17 +25,20 @@ python -m http.server 8000
 
 ## Publicar na Hostinger
 
-O site é publicado pela integração **Git** da Hostinger, ligada a este repositório. Cada push (ou merge) na `main` atualiza https://weslleylarroza.com sozinho.
+O site é enviado por FTP para a Hostinger pelo GitHub Actions (`.github/workflows/deploy-hostinger.yml`) a cada push na `main`. Também dá para rodar na mão em **Actions → Deploy na Hostinger → Run workflow**.
 
-Configuração (feita uma vez):
+Secrets em **Settings → Secrets and variables → Actions → New repository secret**:
 
-1. hPanel → **Sites** → `weslleylarroza.com` → **Painel**.
-2. Menu lateral **Avançado → Git** → **Continuar com GitHub** e autorize o app da Hostinger **só neste repositório** (`weslley-larroza/portfolio`).
-3. Escolha o repositório, a branch `main` e a pasta `public_html` (ela precisa estar vazia; apague o `default.php` se existir).
-4. Confirme. A implantação automática já vem ligada. Para forçar uma atualização, use **Reimplantar**.
-5. Em **Segurança → SSL**, instale o certificado grátis para o domínio.
+| Nome | Valor (hPanel → Arquivos → Contas FTP) |
+| --- | --- |
+| `FTP_SERVER` | Host / IP do FTP, ex.: `ftp.weslleylarroza.com` |
+| `FTP_USERNAME` | Usuário FTP, ex.: `u123456789` |
+| `FTP_PASSWORD` | Senha da conta FTP |
+| `FTP_DIR` | Opcional. Pasta do site; padrão `./public_html/` |
 
-O `.htaccess` força HTTPS e esconde `.git`, `.github`, `README.md` e `LICENSE`, que também são copiados para a hospedagem.
+Antes, em **Segurança → SSL**, instale o certificado grátis para o domínio.
+
+O `.htaccess` força HTTPS e esconde `.git`, `.github`, `README.md` e `LICENSE`.
 
 ## Pendências
 
