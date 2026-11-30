@@ -14,7 +14,6 @@ Página estática (HTML/CSS puro, sem build), publicada em https://weslleylarroz
 | `assets/fonts/` | Fontes hospedadas no próprio site (Bricolage Grotesque e Instrument Sans, licença OFL) |
 | `robots.txt`, `sitemap.xml` | Indexação no Google |
 | `.htaccess` | Força HTTPS, bloqueia listagem de pastas, cache |
-| `.github/workflows/deploy-hostinger.yml` | Deploy automático por FTP a cada push na `main` |
 
 ## Ver localmente
 
@@ -25,19 +24,17 @@ python -m http.server 8000
 
 ## Publicar na Hostinger
 
-1. **Domínio:** no hPanel, adicione o domínio ao plano (Websites > Adicionar site) e, se ele foi
-   registrado fora da Hostinger, aponte os nameservers para `ns1.dns-parking.com` e `ns2.dns-parking.com`.
-2. **SSL:** hPanel > Segurança > SSL > instalar o certificado grátis para o domínio.
-3. **Conta FTP:** hPanel > Arquivos > Contas FTP. Anote host, usuário e senha.
-4. **Secrets no GitHub:** Settings > Secrets and variables > Actions > New repository secret:
-   - `FTP_SERVER` · `FTP_USERNAME` · `FTP_PASSWORD`
-   - `FTP_DIR` (opcional) se o site não for a raiz do domínio, ex.: `./domains/weslleylarroza.com/public_html/`
-5. Faça push na `main` (ou rode o workflow em Actions > Deploy na Hostinger > Run workflow).
+O site é publicado pela integração **Git** da Hostinger, ligada a este repositório. Cada push (ou merge) na `main` atualiza https://weslleylarroza.com sozinho.
 
-> Se o plano for **VPS**, o mesmo workflow funciona com um servidor FTP (vsftpd) instalado,
-> ou dá para trocar o passo de FTP por `rsync` via SSH.
+Configuração (feita uma vez):
 
-O GitHub Pages foi desativado: desligue em Settings > Pages para não ficar com dois endereços.
+1. hPanel → **Sites** → `weslleylarroza.com` → **Painel**.
+2. Menu lateral **Avançado → Git** → **Continuar com GitHub** e autorize o app da Hostinger **só neste repositório** (`weslley-larroza/portfolio`).
+3. Escolha o repositório, a branch `main` e a pasta `public_html` (ela precisa estar vazia; apague o `default.php` se existir).
+4. Confirme. A implantação automática já vem ligada. Para forçar uma atualização, use **Reimplantar**.
+5. Em **Segurança → SSL**, instale o certificado grátis para o domínio.
+
+O `.htaccess` força HTTPS e esconde `.git`, `.github`, `README.md` e `LICENSE`, que também são copiados para a hospedagem.
 
 ## Pendências
 
