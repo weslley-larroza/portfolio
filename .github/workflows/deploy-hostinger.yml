@@ -1,6 +1,6 @@
 # Publica o site na Hostinger via FTP a cada push na main.
 # Configure em Settings > Secrets and variables > Actions:
-#   FTP_SERVER    -> ex.: ftp.weslleylarroza.com.br  (hPanel > Arquivos > Contas FTP)
+#   FTP_SERVER    -> ex.: ftp.weslleylarroza.com  (hPanel > Arquivos > Contas FTP)
 #   FTP_USERNAME  -> usuário FTP
 #   FTP_PASSWORD  -> senha FTP
 #   FTP_DIR       -> (opcional) pasta de destino, padrão ./public_html/

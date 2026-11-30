@@ -1,7 +1,7 @@
 # portfolio
 
 Site de apresentação pessoal de **Weslley Larroza**: Desenvolvedor Full Stack & Automação.
-Página estática (HTML/CSS puro, sem build), publicada em https://weslleylarroza.com.br (Hostinger).
+Página estática (HTML/CSS puro, sem build), publicada em https://weslleylarroza.com (Hostinger).
 
 ## Estrutura
 
@@ -13,8 +13,8 @@ Página estática (HTML/CSS puro, sem build), publicada em https://weslleylarroz
 | `assets/img/` | Prints dos projetos e `og.png` (prévia de link 1200×630) |
 | `assets/fonts/` | Fontes hospedadas no próprio site (Bricolage Grotesque e Instrument Sans, licença OFL) |
 | `robots.txt`, `sitemap.xml` | Indexação no Google |
-| `.htaccess` | Força HTTPS, bloqueia listagem de pastas, cache |
 | `.github/workflows/deploy-hostinger.yml` | Deploy automático por FTP a cada push na `main` |
+| `.htaccess` | Força HTTPS, bloqueia listagem de pastas, cache |
 
 ## Ver localmente
 
@@ -25,19 +25,20 @@ python -m http.server 8000
 
 ## Publicar na Hostinger
 
-1. **Domínio:** no hPanel, adicione o domínio ao plano (Websites > Adicionar site) e, se ele foi
-   registrado fora da Hostinger, aponte os nameservers para `ns1.dns-parking.com` e `ns2.dns-parking.com`.
-2. **SSL:** hPanel > Segurança > SSL > instalar o certificado grátis para o domínio.
-3. **Conta FTP:** hPanel > Arquivos > Contas FTP. Anote host, usuário e senha.
-4. **Secrets no GitHub:** Settings > Secrets and variables > Actions > New repository secret:
-   - `FTP_SERVER` · `FTP_USERNAME` · `FTP_PASSWORD`
-   - `FTP_DIR` (opcional) se o site não for a raiz do domínio, ex.: `./domains/weslleylarroza.com.br/public_html/`
-5. Faça push na `main` (ou rode o workflow em Actions > Deploy na Hostinger > Run workflow).
+O site é enviado por FTP para a Hostinger pelo GitHub Actions (`.github/workflows/deploy-hostinger.yml`) a cada push na `main`. Também dá para rodar na mão em **Actions → Deploy na Hostinger → Run workflow**.
 
-> Se o plano for **VPS**, o mesmo workflow funciona com um servidor FTP (vsftpd) instalado,
-> ou dá para trocar o passo de FTP por `rsync` via SSH.
+Secrets em **Settings → Secrets and variables → Actions → New repository secret**:
 
-O GitHub Pages foi desativado: desligue em Settings > Pages para não ficar com dois endereços.
+| Nome | Valor (hPanel → Arquivos → Contas FTP) |
+| --- | --- |
+| `FTP_SERVER` | Host / IP do FTP, ex.: `ftp.weslleylarroza.com` |
+| `FTP_USERNAME` | Usuário FTP, ex.: `u123456789` |
+| `FTP_PASSWORD` | Senha da conta FTP |
+| `FTP_DIR` | Opcional. Pasta do site; padrão `./public_html/` |
+
+Antes, em **Segurança → SSL**, instale o certificado grátis para o domínio.
+
+O `.htaccess` força HTTPS e esconde `.git`, `.github`, `README.md` e `LICENSE`.
 
 ## Pendências
 
